@@ -1,0 +1,77 @@
+:root {
+  --ink: #103c39;
+  --muted: #486961;
+  --line: #d4e4db;
+  --link: #106f60;
+  color: var(--ink);
+  background: #fbfcf7;
+  font: 16px/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* {box-sizing: border-box}
+body {width: min(1120px, 90%); margin: auto}
+h1,h2,h3,p {margin: 0}
+a {color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .38em}
+a:hover {color: var(--link); text-decoration: underline; text-underline-offset: 4px}
+a:focus-visible {outline: 3px solid #177fb2; outline-offset: 4px}
+.icon {width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; flex: none}
+header,nav,.heading,footer {display: flex; align-items: center; justify-content: space-between}
+header {padding: 25px 0}
+.brand {font: 800 26px/1 Arial,sans-serif; letter-spacing: -1px}
+.brand:hover {text-decoration: none}
+nav {gap: 32px; font-weight: 600; font-size: 15px}
+.hero {
+  background: #daf6ef url("assets/meadow.svg") center bottom / 100% auto no-repeat;
+  border-radius: 22px;
+  padding: 0 6%;
+  width: 100%; aspect-ratio: 300/96;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+h1 {font-size: clamp(42px, 4.6vw, 60px); letter-spacing: -.04em; line-height: 1.2; font-weight: 900}
+.hero p {font-size: clamp(16px,1.5vw,19px); margin: 16px 0 24px; line-height: 1.75}
+.button {background: var(--ink); color: white; border-radius: 10px; font-weight: 600; gap: 10px; padding: 12px 23px}
+.button .icon {width: 20px; height: 20px}
+.button:hover {text-decoration: none; background: var(--link); color: white}
+.heading {margin: 44px 0 20px}
+h2 {font-size: 26px}
+.heading a {font-size: 15px; font-weight: 600; color: var(--link)}
+.grid {display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px}
+.project {background: white; border: 1px solid var(--line); border-radius: 16px; padding: 28px; gap: 20px}
+.project:hover {border-color: var(--link); text-decoration: none}
+.project .icon {margin-left: auto; align-self: flex-start; width: 19px; height: 19px}
+.pixel {width: 48px; flex: none; shape-rendering: crispEdges}
+h3 {font-size: 20px}
+.project p {font-size: 15px; color: var(--muted); margin-top: 6px}
+footer {margin-top: 58px; border-top: 1px solid var(--line); padding: 24px 0 32px; font-size: 14px; color: var(--muted)}
+@media (max-width: 940px) {
+  .project {padding: 20px; gap: 14px}
+  .pixel {width: 40px}
+  .grid {grid-template-columns: 1fr; gap: 14px}
+}
+@media (min-width: 701px) and (max-width: 1111px) {
+  .hero {background-image: linear-gradient(90deg, #daf6ef 40%, transparent 59%), url("assets/meadow.svg")}
+}
+@media (max-width: 700px) {
+  header {padding: 18px 0}
+  .brand {font-size: 21px; gap: 6px}
+  .brand img {width: 30px; height: auto}
+  nav {font-size: 14px; gap: 14px}
+  .hero {aspect-ratio: auto; padding: 34px 7% min(55vw,280px); background-size: auto min(55vw,280px); background-position: 90% bottom}
+  h1 {font-size: clamp(34px,8vw,42px)}
+  .hero p {font-size: 15px; margin: 12px 0 16px}
+  .button {padding: 10px 18px; font-size: 15px}
+  .heading {margin: 28px 0 14px}
+  h2 {font-size: 22px}
+  h3 {font-size: 17px}
+  .project {padding: 18px 14px; gap: 12px}
+  .project p {font-size: 14px}
+  .pixel {width: 34px}
+  footer {margin-top: 32px}
+}
+@media (max-width: 390px) {
+  nav a:first-child {display: none}
+  .hero p {font-size: 14px}
+}
