@@ -8,8 +8,9 @@
   <meta name="description" content="聊聊实习、校招、组队和开源。搜索帖子和评论，向鼠鼠们提问，分享你的经验。">
   <link rel="icon" href="../assets/hamster.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=hamster">
-  <link rel="stylesheet" href="forum.css">
-  <script src="forum.js" defer></script>
+  <link rel="stylesheet" href="forum.css?v=3">
+  <script src="markdown-it.min.js" defer></script>
+  <script src="forum.js?v=3" defer></script>
 </head>
 <body id="top">
   <header>
@@ -57,10 +58,29 @@
     <noscript>请开启 JavaScript 使用站内搜索，或通过上方链接直接浏览 GitHub 讨论区。</noscript>
   </main>
   <dialog aria-labelledby="choose">
-    <form method="dialog"><button aria-label="关闭">×</button></form>
-    <h2 id="choose">想聊点什么？</h2>
-    <p>选择分区，登录 GitHub 后撰写并发布。帖子和评论公开可见，请隐去个人信息。</p>
-    <div id="choices"></div>
+    <form method="dialog"><button class="dismiss" aria-label="关闭">×</button></form>
+    <h2 id="choose">发帖</h2>
+    <form id="writer">
+      <div id="post-fields">
+        <label>分区<select id="group"></select></label>
+        <label>标题<input id="subject" placeholder="一句话说清你想聊的事" maxlength="200"></label>
+      </div>
+      <div class="switcher">
+        <label for="message" id="body-label">正文</label>
+        <button type="button" id="preview-toggle" aria-pressed="false">预览 Markdown</button>
+      </div>
+        <textarea id="message" required maxlength="30000" placeholder="写下你的经历、想法或遇到的问题…" rows="7"></textarea>
+      <div id="preview" hidden></div>
+      <p id="hint"></p>
+      <div class="writer-actions">
+        <button type="button" id="clear">清空草稿</button>
+        <button type="submit">复制正文并去 GitHub ↗</button>
+      </div>
+      <div id="handoff" hidden>
+        <p id="feedback" role="status"></p>
+        <a id="continue" target="_blank" rel="noopener noreferrer">打开 GitHub ↗</a>
+      </div>
+    </form>
   </dialog>
   <footer>
     <a class="brand" href="../"><img src="../assets/hamster.svg" width="32" height="26" alt="">shushuhub</a>

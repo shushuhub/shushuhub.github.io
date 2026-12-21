@@ -6,7 +6,7 @@ import sys
 import time
 
 PAGE = 'pageInfo { hasNextPage endCursor }'
-FIELDS = 'id author { login } bodyText createdAt isMinimized isAnswer deletedAt url'
+FIELDS = 'id author { login } body bodyText createdAt isMinimized isAnswer deletedAt url'
 REPLIES = f'replies(first: 5) {{ {PAGE} nodes {{ {FIELDS} }} }}'
 COMMENTS = f'comments(first: 10) {{ {PAGE} nodes {{ {FIELDS} {REPLIES} }} }}'
 QUERY = '''
@@ -17,7 +17,7 @@ query($cursor: String) {
     discussions(first: 30, after: $cursor, orderBy: {field: UPDATED_AT, direction: DESC}) {
       %s
       nodes {
-        id title bodyText number createdAt updatedAt closed locked isAnswered
+        id title body bodyText number createdAt updatedAt closed locked isAnswered
         category { slug } author { login }
         %s
       }
@@ -67,7 +67,7 @@ def thread(parent, field):
 
 def public_fields(node):
     return dict(author=(node['author'] or {}).get('login') or '已注销用户',
-                body=node['bodyText'], createdAt=node['createdAt'])
+                body=node['bodyText'], markdown=node['body'], createdAt=node['createdAt'])
 
 
 def export():

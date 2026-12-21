@@ -38,13 +38,13 @@ select {cursor:pointer;height:48px;color:var(--ink)}
 .empty {padding:42px 0;text-align:center;border-top:1px solid var(--line)}
 .empty a {display:inline-block;margin-top:12px;color:var(--teal)}
 .sync {margin:42px 2% 0;justify-content:space-between;flex-wrap:wrap}
-dialog {border:none;border-radius:22px;background:var(--paper);width:min(490px,94%);padding:30px;color:var(--ink)}
+dialog {border:none;border-radius:22px;background:var(--paper);width:min(590px,94%);padding:30px;color:var(--ink)}
 dialog::backdrop {background:#231b1766;backdrop-filter:blur(4px)}
 dialog h2 {font-size:26px}
 dialog p {margin:14px 0 18px;font-size:15px}
-dialog button:not([hidden]) {float:right;padding:0;width:34px;height:34px;justify-content:center;font-size:24px;background:#f3eee6;color:var(--ink)}
-dialog a {padding:12px 10px;justify-content:space-between;border-top:1px solid var(--line);font-weight:600}
-dialog small {color:var(--text);font-weight:400}
+dialog .dismiss:not([hidden]) {float:right;padding:0;width:34px;height:34px;justify-content:center;font-size:24px;background:#f3eee6;color:var(--ink)}
+dialog a {color:var(--teal);font-weight:600}
+
 #detail {max-width:800px;margin:38px auto;overflow-wrap:anywhere}
 #detail h1 {font-size:clamp(26px,3vw,38px);line-height:1.35;margin:24px 0 12px;letter-spacing:-.025em}
 #detail .meta {margin-bottom:22px}
@@ -95,3 +95,54 @@ dialog small {color:var(--text);font-weight:400}
   .search svg {display:none}
   .search input::placeholder {font-size:12px}
 }
+#writer label {display:block;font-size:15px;font-weight:600;margin-top:15px}
+#writer input,#writer textarea,#writer select {
+  display:block;width:100%;padding:10px 12px;margin-top:6px;resize:vertical;
+  background:#fff;color:var(--ink);border:1px solid #d9d2c9;border-radius:10px;
+  font-family:inherit;font-size:16px;font-weight:400;line-height:1.6
+}
+#writer :is(input,textarea):focus {outline:2px solid var(--teal)}
+#writer p {font-size:14px;line-height:1.6}
+.writer-actions {display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+#clear,.reply:not([hidden]) {background:none;color:var(--teal);font-size:14px;padding:6px 0}
+#handoff {border-top:1px solid var(--line);margin-top:18px}
+#handoff p {margin-bottom:6px}
+.comment .prose {margin-bottom:4px}
+.comment button.reply {margin-bottom:14px}
+@media(max-width:420px) {
+  dialog {padding:18px}
+  .writer-actions button {font-size:14px;padding:10px 14px}
+  #writer textarea {height:145px}
+}
+.empty button {margin:18px auto}
+.switcher {display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px}
+#writer .switcher label {margin:0}
+#preview-toggle:not([hidden]) {font-size:14px;padding:4px 0;background:none;color:var(--teal)}
+#preview {background:white;padding:16px;border:1px solid #d9d2c9;border-radius:10px;max-height:39vh;overflow:auto}
+#choose {overflow-wrap:anywhere}
+.prose {white-space:normal;overflow-wrap:anywhere;font-size:16px}
+.prose p {color:inherit;text-wrap:wrap}
+.prose :is(p,ul,ol,blockquote,pre,table) {margin:0 0 1em}
+.prose :is(ul,ol) {padding-left:1.5em}
+.prose li+li {margin-top:.42em}
+.prose li>p {margin:0}
+.prose li::marker {color:var(--teal)}
+.prose :is(h1,h2,h3,h4,h5,h6),#detail .prose :is(h1,h2,h3,h4,h5,h6) {
+ display:block;letter-spacing:-.018em;font-size:1.16em;margin:1.5em 0 .65em;line-height:1.5
+}
+.prose h1,#detail .prose h1 {font-size:1.5em}
+.prose h2,#detail .prose h2 {font-size:1.3em}
+.prose a {display:inline;color:var(--teal)}
+.prose img {display:block;max-width:100%;height:auto;border-radius:8px;margin:10px 0}
+.prose blockquote {padding:6px 18px;border-left:3px solid #72b5a4;color:var(--text)}
+.prose code {background:#f2ede5;border-radius:5px;padding:2px 5px;font-size:.9em}
+.prose pre {background:#292824;color:#fffaf0;line-height:1.6;overflow:auto;padding:16px;border-radius:12px}
+.prose pre code {padding:0;background:none}
+.prose table {display:block;max-width:100%;overflow:auto;border-collapse:collapse}
+.prose th,.prose td {border:1px solid var(--line);padding:6px 12px}
+.prose th {background:#f6f1e6}
+.prose hr {border:0;border-top:1px solid var(--line);margin:22px 0}
+.prose>:first-child,#detail .prose>:first-child {margin-top:0}
+.prose>:last-child,.prose blockquote>:last-child {margin-bottom:0}
+#preview .prose {margin:0}
+@media(max-width:530px){.prose {font-size:15px}}

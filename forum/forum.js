@@ -16,7 +16,7 @@ const area = slug => labels.get(slug) || slug
 let topics = []
 let limit = 20
 
-// All discussion content is plain text. Never parse user-provided HTML.
+// Keep titles, authors and excerpts as plain text.
 function el(tag, text, cls) {
   const node = document.createElement(tag)
   if (text) node.textContent = text
@@ -36,14 +36,35 @@ function route(changes = {}) {
   }
   return './' + (next.size ? '?' + next : '')
 }
-function textBlock(body) {
-  const p = el('p', null, 'prose')
-  const text = body || '这条内容包含图片或其他附件，请在 GitHub 查看原文。'
-  for (const part of text.split(/(https?:\/\/[^\s<>"。；，、（）]+)/giu)) {
-    if (/^https?:\/\//i.test(part)) p.append(link(part,part))
-    else p.append(part)
+// Raw HTML stays disabled. Only markdown-it output is parsed, never author HTML.
+const md = window.markdownit?.({html:false, linkify:true, breaks:true})
+function textBlock(markdown) {
+  const block = el('div', null, 'prose')
+  if (!md) {
+    block.textContent = markdown
+    return block
   }
-  return p
+  const template = document.createElement('template')
+  template.innerHTML = md.render(markdown)
+  for (const a of template.content.querySelectorAll('a')) {
+    a.rel = 'nofollow ugc noopener noreferrer'
+    a.target = '_blank'
+  }
+  for (const img of template.content.querySelectorAll('img')) {
+    if (!/^https:\/\//i.test(img.getAttribute('src'))) {
+      img.replaceWith(img.alt || '图片请在 GitHub 查看')
+      continue
+    }
+    img.referrerPolicy = 'no-referrer'
+    img.loading = 'lazy'
+  }
+  for (const li of template.content.querySelectorAll('li')) {
+    const text = li.firstChild
+    if (text?.nodeType === Node.TEXT_NODE)
+      text.data = text.data.replace(/^\[([xX ])\] /, (_,mark)=>mark===' ' ? '☐ ' : '☑ ')
+  }
+  block.append(template.content)
+  return block
 }
 function metadata(t) {
   const line = el('div', null, 'meta')
@@ -64,16 +85,110 @@ function renderCategories(categories) {
   }
 }
 function composer(categories) {
+  const group = $('#group')
   for (const c of categories) {
-    if (c.slug === 'announcements') continue
-    const a = link(area(c.slug), github + '/new?category=' + encodeURIComponent(c.slug))
-    a.append(el('small',c.name + ' ↗'))
-    $('#choices').append(a)
+    if (c.slug !== 'announcements') group.add(new Option(area(c.slug)+' · '+c.name, c.slug))
   }
-  if (dialog.showModal) $('#new').onclick = event => {
+  $('#new').onclick = event => {
     event.preventDefault()
-    dialog.showModal()
+    edit()
   }
+}
+
+function edit(topic, reply) {
+  const form = $('#writer')
+  const group = $('#group')
+  const subject = $('#subject')
+  const message = $('#message')
+  const hint = $('#hint')
+  const key = 'shushu-draft:' + (reply?.url || topic?.number || 'new')
+  const feedback = $('#feedback')
+  const handoff = $('#handoff')
+  let draft = {}
+  try { draft = JSON.parse(sessionStorage.getItem(key)) || {} } catch {}
+  $('#choose').textContent = reply ? '回复 '+reply.author : topic ? '写评论' : '发帖'
+  $('#post-fields').hidden = !!topic
+  $('#body-label').textContent = topic ? '评论' : '正文'
+  subject.required = !topic
+  subject.value = draft.title || ''
+  message.value = draft.body || ''
+  group.value = draft.group || params.get('category') || 'general'
+  if (!group.value) group.value = 'general'
+  if (!group.value) group.selectedIndex = 0
+  const toggle = $('#preview-toggle')
+  const preview = $('#preview')
+  function showPreview(on) {
+    toggle.setAttribute('aria-pressed', String(on))
+    toggle.textContent = on ? '继续编辑' : '预览 Markdown'
+    preview.hidden = !on
+    message.hidden = on
+    if (on) preview.replaceChildren(textBlock(message.value.trim() || '还没有内容，先写几句吧。'))
+    else preview.replaceChildren()
+  }
+  showPreview(false)
+  toggle.onclick = () => {
+    showPreview(!message.hidden)
+    if (!message.hidden) message.focus()
+  }
+  message.oninvalid = () => showPreview(false)
+  function instructions() {
+    handoff.hidden = true
+    hint.textContent = topic
+      ? (reply ? '在 GitHub 原评论下点 Reply，粘贴内容并发布。' : '在新标签页的评论框粘贴内容，再确认发布。')
+      : '在 GitHub 核对标题和正文，未带入时请粘贴。' + (group.value==='polls' ? '请在 GitHub 补充投票选项。' : '')
+    hint.textContent += '内容公开，请隐去个人信息。'
+  }
+  instructions()
+  form.oninput = () => {
+    instructions()
+    subject.setCustomValidity('')
+    message.setCustomValidity('')
+    try {
+      sessionStorage.setItem(key,JSON.stringify({title:subject.value,group:group.value,body:message.value}))
+    } catch {}
+  }
+  $('#clear').onclick = () => {
+    if ((message.value || subject.value) && !confirm('清空当前草稿？')) return
+    showPreview(false)
+    subject.value = message.value = ''
+    form.oninput()
+    try { sessionStorage.removeItem(key) } catch {}
+    message.focus()
+  }
+  form.onsubmit = event => {
+    event.preventDefault()
+    const title = subject.value.trim()
+    const body = message.value.trim()
+    if (!topic && !title) subject.setCustomValidity('请填写标题')
+    if (!body) message.setCustomValidity('请填写内容')
+    if (!form.reportValidity()) return
+    const url = new URL(reply?.url || (topic ? github+'/'+topic.number+'#issue-comment-box' : github+'/new'))
+    if (!topic) {
+      url.searchParams.set('category',group.value)
+      url.searchParams.set('title',title)
+      url.searchParams.set('body',body)
+      if (url.href.length > 1800) url.searchParams.delete('body')
+      if (url.href.length > 1800) url.searchParams.delete('title')
+    }
+    const payload = reply ? '回复 ['+reply.author+']('+reply.url+')\n\n'+body : body
+    $('#continue').href = url.href
+    handoff.hidden = false
+    const manual = () => {
+      showPreview(false)
+      message.focus()
+      message.select()
+      feedback.textContent = '浏览器未允许复制。请手动复制选中的内容，再打开 GitHub。'
+    }
+    if (!navigator.clipboard?.writeText) return manual()
+    feedback.textContent = '正在复制…'
+    navigator.clipboard.writeText(payload).then(()=>{
+      feedback.textContent = '内容已复制，尚未发布。请在 GitHub 确认。草稿保留在当前标签页。'
+      window.open(url.href,'_blank','noopener,noreferrer')
+    }, manual)
+  }
+  dialog.showModal()
+  if (topic) message.focus()
+  else subject.focus()
 }
 function entry(t, words) {
   const a = link('',route({topic:t.number}),'entry')
@@ -102,17 +217,27 @@ function list() {
     const empty = el('div', null, 'empty')
     empty.append(el('h2', words.length ? '没找到匹配的讨论' : '这个分区还没有帖子'))
     if (words.length) empty.append(link('清除搜索',route({q:null})))
-    else if (category && category!=='announcements') empty.append(link('去 GitHub 发第一帖 ↗',github+'/new?category='+encodeURIComponent(category)))
+    else if (category && category!=='announcements') {
+      const first = el('button','发第一帖')
+      first.onclick = () => edit()
+      empty.append(first)
+    }
     else empty.append(link('查看 GitHub 讨论区 ↗',github))
     rows.append(empty)
   }
 }
-function comment(item) {
+function writeButton(t, reply) {
+  const button = el('button',reply ? '回复' : '写评论',reply ? 'reply' : 'write')
+  button.onclick = () => edit(t,reply)
+  return button
+}
+function comment(item,t) {
   const block = el('section', null, 'comment')
   const by = el('div')
   by.append(el('strong',item.author + (item.isAnswer ? ' · 已采纳' : '')), link(day(item.createdAt)+' ↗',item.url))
-  block.append(by,textBlock(item.body))
-  for (const reply of item.replies || []) block.append(comment(reply))
+  block.append(by,textBlock(item.markdown ?? item.body))
+  if (!t.locked) block.append(writeButton(t,item))
+  for (const reply of item.replies || []) block.append(comment(reply,t))
   return block
 }
 function detail(number) {
@@ -127,13 +252,13 @@ function detail(number) {
   }
   document.title = t.title + ' · 鼠鼠论坛'
   const url = github+'/'+t.number
-  root.append(el('h1',t.title),metadata(t),textBlock(t.body),link('在 GitHub 查看原文 ↗',url))
+  root.append(el('h1',t.title),metadata(t),textBlock(t.markdown ?? t.body),link('在 GitHub 查看原文 ↗',url))
   const heading = el('div',null,'heading')
   heading.append(el('h2',t.responses.length+' 条评论'))
   if (t.locked) heading.append(el('span','讨论已锁定'))
-  else heading.append(link('去 GitHub 评论 ↗',url+'#issue-comment-box','primary'))
-  root.append(heading,...t.comments.map(comment))
-  if (t.responses.length>3 && !t.locked) root.append(link('去 GitHub 评论 ↗',url+'#issue-comment-box','reply-link'))
+  else heading.append(writeButton(t))
+  root.append(heading,...t.comments.map(c=>comment(c,t)))
+  if (!t.locked) root.append(link('去 GitHub 评论 ↗',url+'#issue-comment-box','reply-link'))
 }
 async function start() {
   const response = await fetch('./topics.json',{cache:'no-cache'})
