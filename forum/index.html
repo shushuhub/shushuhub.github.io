@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffdf8">
+  <title>鼠鼠论坛 · shushuhub</title>
+  <meta name="description" content="聊聊实习、校招、组队和开源。搜索帖子和评论，向鼠鼠们提问，分享你的经验。">
+  <link rel="icon" href="../assets/hamster.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=hamster">
+  <link rel="stylesheet" href="forum.css">
+  <script src="forum.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <a class="brand" href="../"><img src="../assets/hamster.svg" alt="" width="44" height="36">shushuhub</a>
+    <nav aria-label="主导航">
+      <a href="../">首页</a><a href="../#tools">工具箱</a><a href="../#learn">成长指南</a><a href="./" aria-current="page">鼠鼠论坛</a>
+    </nav>
+    <a class="github" href="https://github.com/shushuhub/shushuhub.github.io/discussions">GitHub ↗</a>
+  </header>
+  <main>
+    <div id="board">
+      <div class="banner">
+        <h1>鼠鼠论坛</h1>
+        <p>找实习、聊面试，也找一起写代码的人。</p>
+        <a id="new" class="primary" href="https://github.com/shushuhub/shushuhub.github.io/discussions/new/choose"><span aria-hidden="true">＋</span> 发帖</a>
+      </div>
+      <div class="layout">
+        <aside>
+          <h2>分区</h2>
+          <div id="categories" aria-label="筛选分区" role="group"></div>
+        </aside>
+        <div class="content">
+          <div id="toolbar">
+            <label class="search">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="search" type="search" placeholder="搜索帖子、评论或作者" aria-label="搜索帖子、评论或作者" maxlength="180" autocomplete="off">
+            </label>
+            <select id="sort" aria-label="排序">
+              <option value="active">最近活跃</option>
+              <option value="new">最新发布</option>
+              <option value="comments">评论最多</option>
+            </select>
+          </div>
+          <p id="count" role="status">正在读取讨论…</p>
+          <div id="topics"></div>
+          <button hidden id="more">加载更多</button>
+        </div>
+      </div>
+    </div>
+    <article id="detail" hidden></article>
+    <div class="sync">
+      <span id="synced">新帖和评论在 GitHub 发布后自动同步。</span>
+      <a href="https://github.com/shushuhub/shushuhub.github.io/discussions">在 GitHub 查看最新讨论 ↗</a>
+    </div>
+    <noscript>请开启 JavaScript 使用站内搜索，或通过上方链接直接浏览 GitHub 讨论区。</noscript>
+  </main>
+  <dialog aria-labelledby="choose">
+    <form method="dialog"><button aria-label="关闭">×</button></form>
+    <h2 id="choose">想聊点什么？</h2>
+    <p>选择分区，登录 GitHub 后撰写并发布。帖子和评论公开可见，请隐去个人信息。</p>
+    <div id="choices"></div>
+  </dialog>
+  <footer>
+    <a class="brand" href="../"><img src="../assets/hamster.svg" width="32" height="26" alt="">shushuhub</a>
+    <a href="../#community">加入我们</a><a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

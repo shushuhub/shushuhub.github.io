@@ -1,0 +1,51 @@
+name: Publish community and forum
+on:
+  push:
+    branches: [main]
+  discussion:
+  discussion_comment:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+
+permissions: {}
+concurrency:
+  group: community-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'shushuhub/shushuhub.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      discussions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Export public discussions and prepare the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir _site
+          cp -R assets forum index.html style.css main.js _site/
+          python3 .github/export.py > _site/forum/topics.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

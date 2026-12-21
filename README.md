@@ -1,18 +1,22 @@
 # shushuhub · 鼠鼠实习就业交流群
 
-[社区网站](https://shushuhub.github.io/) · [组织主页](https://github.com/shushuhub) · [GitHub 交流区](https://github.com/shushuhub/.github/issues)
+[社区网站](https://shushuhub.github.io/) · [鼠鼠论坛](https://shushuhub.github.io/forum/) · [GitHub Discussions](https://github.com/shushuhub/shushuhub.github.io/discussions)
 
-这是由 GitHub Pages 发布的静态网站。直接打开 `index.html` 即可预览，复制群号功能需要浏览器允许访问剪贴板。
+## 论坛如何工作
 
-- [index.html](index.html) 包含求职工具、成长指南、开源项目和社区入口。
-- [style.css](style.css) 控制排版、响应式布局和交互动效。
-- [main.js](main.js) 处理群号复制和反馈。
-- [assets](assets) 保存小仓鼠、横幅和工具图标。
+访客可以在 Pages 阅读公开讨论、按分区筛选、搜索帖子和评论。选好分区后在 GitHub 撰写并发布，评论链接指向原帖的回复区。GitHub 负责登录、权限、投票、富文本和审核。站内只显示文本，隐藏的评论不会进入下一次索引。
 
-## 维护交流区
+[发布流程](.github/workflows/pages.yml)监听主分支更新、讨论和评论事件，每天也会重新同步一次。构建时使用只读权限运行[导出脚本](.github/export.py)，生成临时的 `forum/topics.json`，再通过 GitHub Pages 发布。索引不提交到 Git，浏览器无需令牌。遇到同步延迟时，可在 Actions 的 Publish community and forum 页面手动运行。
 
-目前网站的 [交流入口](https://shushuhub.github.io/#forum) 指向组织的公开 Issues。启用 GitHub Discussions 后，可将 `index.html` 中 `id="forum"` 的链接换成实际讨论区网址，同时更新本文件和[组织主页](https://github.com/shushuhub/.github/blob/main/profile/README.md)中的交流链接。
+## 在本地预览
 
-## 发布修改
+在仓库根目录运行以下命令。需要 Python 3 和已登录、能读取公开讨论的 GitHub CLI。
 
-在个人 fork 提交修改后，向 `shushuhub/shushuhub.github.io` 的 `main` 分支发起 Pull Request（合并请求）。合并后 GitHub Pages 会自动发布。
+```sh
+python3 .github/export.py > forum/topics.json
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+访问 [本地论坛](http://127.0.0.1:8000/forum/)。网站首页内容在 `index.html`，分区中文名称在 `forum/forum.js`，论坛样式在 `forum/forum.css`。在 GitHub 调整分区后请核对对应的 slug（链接中的分区名）并重新运行发布流程。
+
+个人 fork 用于编辑，向组织仓库的 main 分支提交合并请求即可更新网站。发布流程只在组织仓库运行。[组织主页](https://github.com/shushuhub/.github/blob/main/profile/README.md)单独维护。
