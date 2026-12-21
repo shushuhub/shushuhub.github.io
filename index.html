@@ -2,61 +2,98 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>shushuhub · 项目小站</title>
-  <meta name="description" content="浏览 shushuhub 的公开项目、查看源码，或在 GitHub 上与我们交流。">
-  <link rel="icon" href="assets/sprout.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>shushuhub · 鼠鼠实习就业交流群</title>
+  <meta name="description" content="和鼠鼠们一起写代码、找工作。按目标岗位准备项目，整理实习经历，制作简历，参与开源协作。">
+  <meta name="theme-color" content="#fffdf8">
+  <link rel="icon" href="assets/hamster.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=hamster">
+  <script src="main.js" defer></script>
 </head>
-<body>
+<body id="top">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="chat" viewBox="0 0 24 24"><path d="M3 4h18v13H11l-6 4v-4H3zM7 10h1m3 0h1m3 0h1"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
   </svg>
   <header>
-    <a class="brand" href="./"><img src="assets/sprout.svg" alt="" width="40" height="42">shushuhub</a>
+    <a class="brand" href="./"><img src="assets/hamster.svg" alt="" width="44" height="36">shushuhub</a>
     <nav aria-label="主导航">
-      <a href="#projects">项目</a>
-      <a href="https://github.com/shushuhub/.github/issues">交流</a>
-      <a href="https://github.com/shushuhub">GitHub <svg class="icon"><use href="#arrow"/></svg></a>
+      <a href="#tools">工具箱</a>
+      <a href="#learn">成长指南</a>
+      <a href="#community">社区交流</a>
     </nav>
+    <a class="github" href="https://github.com/shushuhub">GitHub <svg><use href="#arrow"/></svg></a>
   </header>
   <main>
     <section class="hero">
-      <h1>你好，世界！</h1>
-      <p>这里是 shushuhub 的项目小站。<br>欢迎浏览源码，也欢迎分享你的想法。</p>
-      <a class="button" href="https://github.com/shushuhub/.github/issues/new">
-        <svg class="icon"><use href="#chat"/></svg>来聊聊
-      </a>
-    </section>
-    <section id="projects">
-      <div class="heading">
-        <h2>公开项目</h2>
-        <a href="https://github.com/orgs/shushuhub/repositories">全部仓库 <svg class="icon"><use href="#arrow"/></svg></a>
+      <p>鼠鼠实习就业交流群</p>
+      <h1>一起写代码，<br>一起找工作。</h1>
+      <div class="actions">
+        <a class="primary" href="#community">加入我们 <svg><use href="#down"/></svg></a>
+        <a href="#tools">逛逛工具箱 <svg><use href="#down"/></svg></a>
       </div>
-      <div class="grid">
-        <a class="project" href="https://github.com/shushuhub/shushuhub.github.io">
-          <svg class="pixel" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M1 3h22v18H1z"/>
-            <path fill="#62d5bf" d="M3 5h18v3H3z"/>
-            <path fill="#f4fff9" d="M3 10h18v9H3z"/>
-            <path fill="currentColor" d="M4 6h2v1H4zm3 0h2v1H7zm1 6h2v2H8zm-2 2h2v2H6zm2 2h2v2H8zm6-4h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2z"/>
-          </svg>
-          <div><h3>项目小站</h3><p>查看本站的 HTML、样式和像素插画。</p></div>
-          <svg class="icon"><use href="#arrow"/></svg>
+    </section>
+
+    <section id="tools">
+      <h2>鼠鼠工具箱</h2>
+      <div class="tools">
+        <a href="https://github.com/LiuMengxuan04/shushu-internship-tool">
+          <img src="assets/folder.svg" width="48" height="48" alt="">
+          <h3>鼠鼠实习妙妙工具 <svg><use href="#arrow"/></svg></h3>
+          <p>从目标岗位的要求出发，选一个能动手做的项目，拆成具体的开发任务。</p>
         </a>
-        <a class="project" href="https://github.com/shushuhub/.github">
-          <svg class="pixel" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M1 4h9v2h12v4h2v4h-1v4h-1v3H1z"/>
-            <path fill="#f2aa44" d="M3 6h5v2h12v2H5v3H4v4H3z"/>
-            <path fill="#ffda72" d="M7 12h15v2h-1v3h-1v2H5v-2h1v-3h1z"/>
-          </svg>
-          <div><h3>GitHub 组织主页</h3><p>查看组织介绍，参与主页编辑。</p></div>
-          <svg class="icon"><use href="#arrow"/></svg>
+        <a href="https://github.com/Sunanzhe2004/shushu-internship-resume-optimizer">
+          <img src="assets/pencil.svg" width="48" height="48" alt="">
+          <h3>鼠鼠实习简历优化器 <svg><use href="#arrow"/></svg></h3>
+          <p>从代码和项目笔记里梳理自己的贡献，写进简历，也留一份面试复盘提纲。</p>
+        </a>
+        <a href="https://github.com/LiuMengxuan04/vibe-resume">
+          <img src="assets/page.svg" width="48" height="48" alt="">
+          <h3>VibeResume <svg><use href="#arrow"/></svg></h3>
+          <p>把简历做成网页，随时调整内容和排版，投递时导出 PDF。</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="learn" class="split">
+      <h2>成长指南</h2>
+      <div class="rows">
+        <a href="https://www.nowcoder.com/discuss/916994431222353920">
+          <div><h3>计算机类专业本科生通关指南</h3><p>怎么安排大学四年？听听群友聊选课、做项目和找实习的经历。</p></div>
+          <span>牛客 <svg><use href="#arrow"/></svg></span>
+        </a>
+        <a href="https://github.com/LiuMengxuan04/MiniCode">
+          <div><h3>一起开发 MiniCode</h3><p>看看终端里的 AI 编程助手怎样读懂你的指令、调用工具和修改代码。</p></div>
+          <span>GitHub <svg><use href="#arrow"/></svg></span>
+        </a>
+        <a href="https://github.com/LiuMengxuan04/MiniCode/blob/main/CONTRIBUTING_ZH.md">
+          <div><h3>第一次给 MiniCode 提代码</h3><p>按中文贡献指南搭好环境、测试改动，再提交合并请求。</p></div>
+          <span>贡献指南 <svg><use href="#arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="community" class="split">
+      <div><h2>来和鼠鼠们聊聊</h2><p>友好提问，分享经验。<br>不攀比，也不渲染焦虑。</p></div>
+      <div class="rows">
+        <div class="join">
+          <div><h3>QQ 群 <span id="number">976187338</span></h3><p>在 QQ 搜索群号申请加入。进群后，请按群公告修改昵称。</p></div>
+          <button type="button" hidden><svg><use href="#copy"/></svg><span aria-live="polite">复制群号</span></button>
+        </div>
+        <div><div><h3>招聘与内推</h3><p>找实习或校招机会，可以查阅群公告里的内推文档。想分享内推码或团队岗位，请先向群主或管理员报备。</p></div></div>
+        <!-- 未来启用 Discussions 后，在此替换交流区链接。 -->
+        <a id="forum" href="https://github.com/shushuhub/.github/issues">
+          <div><h3>GitHub 交流区</h3><p>来提问、推荐资源，或找人一起做项目。公开发帖前记得隐去个人信息。</p></div>
+          <span>查看话题 <svg><use href="#arrow"/></svg></span>
         </a>
       </div>
     </section>
   </main>
-  <footer><span>© shushuhub</span><a href="https://github.com/shushuhub/shushuhub.github.io/issues/new">反馈网站问题 <svg class="icon"><use href="#arrow"/></svg></a></footer>
+  <footer>
+    <a class="brand" href="./"><img src="assets/hamster.svg" width="32" height="26" alt="">shushuhub</a>
+    <a href="https://github.com/shushuhub/shushuhub.github.io">网站源码 <svg><use href="#arrow"/></svg></a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
 </body>
 </html>
